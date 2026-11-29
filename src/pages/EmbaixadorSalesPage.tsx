@@ -54,18 +54,28 @@ const FAQ_EMBAIXADOR = [
   },
 ];
 
-function calcularTempoRestante() {
-  const diff = new Date(DATA_LIMITE_ISO).getTime() - Date.now();
-  if (diff <= 0) return { encerrado: true, dias: 0, horas: 0, minutos: 0 };
+function calcularTempoRestante(dataLimiteIso: string) {
+  const diff = new Date(dataLimiteIso).getTime() - Date.now();
+  if (isNaN(diff) || diff <= 0) return { encerrado: true, dias: 0, horas: 0, minutos: 0 };
   const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
   const horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
   const minutos = Math.floor((diff / (1000 * 60)) % 60);
   return { encerrado: false, dias, horas, minutos };
 }
 
+function formatarDataBR(yyyyMmDd: string): string {
+  const m = yyyyMmDd.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return DATA_LIMITE_BR;
+  return `${m[3]}/${m[2]}/${m[1]}`;
+}
+
 export function EmbaixadorSalesPage() {
   const [inscritosCount, setInscritosCount] = useState<number>(2);
-  const [countdown, setCountdown] = useState(calcularTempoRestante);
+  const [turmaAtual, setTurmaAtual] = useState<string>("1ª Turma");
+  const [totalVagas, setTotalVagas] = useState<number>(TOTAL_VAGAS_TURMA);
+  const [dataLimiteIso, setDataLimiteIso] = useState<string>(DATA_LIMITE_ISO);
+  const [dataLimiteBr, setDataLimiteBr] = useState<string>(DATA_LIMITE_BR);
+  const [countdown, setCountdown] = useState(() => calcularTempoRestante(DATA_LIMITE_ISO));
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   // Formulário de Inscrição (7 campos)
@@ -84,17 +94,31 @@ export function EmbaixadorSalesPage() {
     fetch(API_EMBAIXADORES_PUBLICO, { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .then((json) => {
-        if (Array.isArray(json?.data) && json.data.length > 0) {
+        if (json?.meta) {
+          if (typeof json.meta.ativosCount === "number") setInscritosCount(json.meta.ativosCount);
+          else if (Array.isArray(json?.data) && json.data.length > 0) setInscritosCount(json.data.length);
+          if (json.meta.turmaAtual) setTurmaAtual(String(json.meta.turmaAtual));
+          if (typeof json.meta.vagasTurma === "number" && json.meta.vagasTurma > 0) setTotalVagas(json.meta.vagasTurma);
+          if (json.meta.dataLimiteInscricao && /^\d{4}-\d{2}-\d{2}$/.test(json.meta.dataLimiteInscricao)) {
+            const iso = `${json.meta.dataLimiteInscricao}T23:59:59-03:00`;
+            setDataLimiteIso(iso);
+            setDataLimiteBr(formatarDataBR(json.meta.dataLimiteInscricao));
+            setCountdown(calcularTempoRestante(iso));
+          }
+        } else if (Array.isArray(json?.data) && json.data.length > 0) {
           setInscritosCount(json.data.length);
         }
       })
       .catch(() => {});
-
-    const timer = window.setInterval(() => setCountdown(calcularTempoRestante()), 60000);
-    return () => window.clearInterval(timer);
   }, []);
 
-  const vagasRestantes = Math.max(0, TOTAL_VAGAS_TURMA - inscritosCount);
+  useEffect(() => {
+    setCountdown(calcularTempoRestante(dataLimiteIso));
+    const timer = window.setInterval(() => setCountdown(calcularTempoRestante(dataLimiteIso)), 60000);
+    return () => window.clearInterval(timer);
+  }, [dataLimiteIso]);
+
+  const vagasRestantes = Math.max(0, totalVagas - inscritosCount);
 
   const buildInscricaoWhatsApp = () => {
     const igFmt = instagram.trim().startsWith("@") ? instagram.trim() : `@${instagram.trim()}`;
@@ -125,9 +149,9 @@ export function EmbaixadorSalesPage() {
     <div className="min-h-screen bg-[#0a0a0a] text-white selection:bg-[#ff5a00] selection:text-white">
       {/* Barra de Urgência no Topo */}
       <div className="bg-[#ff5a00] px-4 py-2 text-center text-xs font-extrabold uppercase tracking-wider text-white">
-        🔥 NOVO PROJETO — 1ª TURMA EMBAIXADOR G4 •{" "}
+        🔥 NOVO PROJETO — {turmaAtual.toUpperCase()} EMBAIXADOR G4 •{" "}
         {vagasRestantes > 0
-          ? `Restam apenas ${vagasRestantes} de ${TOTAL_VAGAS_TURMA} vagas`
+          ? `Restam apenas ${vagasRestantes} de ${totalVagas} vagas`
           : "Turma lotada — Lista de espera aberta"}
         {!countdown.encerrado && ` • Encerra em ${countdown.dias}d ${countdown.horas}h`}
       </div>
@@ -200,8 +224,8 @@ export function EmbaixadorSalesPage() {
             <span className="inline-flex items-center gap-1.5 rounded-xl border border-[#ff5a00]/40 bg-[#ff5a00]/10 px-3.5 py-2 text-xs font-bold text-[#ff5a00]">
               <Clock className="h-4 w-4" />
               {countdown.encerrado
-                ? `Inscrições até ${DATA_LIMITE_BR}`
-                : `Encerra em ${countdown.dias} dias e ${countdown.horas}h (até ${DATA_LIMITE_BR})`}
+                ? `Inscrições até ${dataLimiteBr}`
+                : `Encerra em ${countdown.dias} dias e ${countdown.horas}h (até ${dataLimiteBr})`}
             </span>
           </div>
 
@@ -653,7 +677,7 @@ export function EmbaixadorSalesPage() {
                 </button>
 
                 <p className="text-center text-xs text-amber-400 font-semibold pt-1">
-                  ⚠️ Vagas limitadas: apenas {TOTAL_VAGAS_TURMA} alunos na 1ª turma. Inscrições até {DATA_LIMITE_BR}.
+                  ⚠️ Vagas limitadas: apenas {totalVagas} alunos na {turmaAtual}. Inscrições até {dataLimiteBr}.
                 </p>
               </form>
             )}
