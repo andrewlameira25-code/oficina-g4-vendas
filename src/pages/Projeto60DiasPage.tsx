@@ -108,9 +108,9 @@ const EQUIPE = [
 
 const FAQ_ITEMS = [
   {
-    pergunta: "1. Preciso já ser aluna da G4 para participar?",
+    pergunta: "1. Preciso ser matriculada na Oficina G4 para participar?",
     resposta:
-      "O projeto é aberto, mas alunas matriculadas têm condições especiais e acesso imediato ao grupo VIP.",
+      "Sim! O Combo Projeto 60 Dias é exclusivo para alunas matriculadas na Oficina G4. Se você ainda não treina conosco, não se preocupe: sua matrícula e os 2 meses de mensalidade presencial já estão inclusos no Combo (2x R$ 134,50) — você faz tudo de uma vez pelo WhatsApp.",
   },
   {
     pergunta: "2. E se eu tiver uma lesão ou for iniciante?",
