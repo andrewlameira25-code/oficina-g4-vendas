@@ -154,9 +154,9 @@ const FAQ_ITEMS = [
       "Não precisa! A Consultoria Online funciona tanto para alunos presenciais da Oficina G4 quanto para quem treina em qualquer outra academia. Inclui Anamnese com Educador Físico, Protocolo de Treino, Protocolo Alimentar, Avaliação Física e Chat Semanal com o professor.",
   },
   {
-    pergunta: "Como funciona o Plano Família (R$ 60,00)?",
+    pergunta: "Como funciona o Plano Família (R$ 65,00)?",
     resposta:
-      "No Plano Família, cada integrante da mesma família paga apenas R$ 60,00/mês com acesso completo à musculação, cardio e Portal do Aluno. Fale conosco no WhatsApp para cadastrar sua família.",
+      "No Plano Família, cada integrante da mesma família paga apenas R$ 65,00/mês com acesso completo à musculação, cardio e Portal do Aluno. Fale conosco no WhatsApp para cadastrar sua família.",
   },
   {
     pergunta: "Posso fazer uma diária para conhecer antes de fechar o mensal ou trimestral?",
@@ -196,6 +196,10 @@ export default function App() {
     "Olá! Vi o site da Oficina G4 e quero consultar vagas para a Consultoria Online 360° (R$ 80,00/mês — Anamnese + Protocolo de Treino + Protocolo Alimentar + Avaliação Física + Chat Semanal)."
   );
 
+  const comboEmagrecimentoWaLink = buildWhatsAppLink(
+    "Olá! Vi o site da Oficina G4 e quero garantir o Combo Emagrecimento em 60 Dias (Musculação + Consultoria Online 360° por 2x R$ 134,50 no boleto ou cartão 2x). Como faço para começar?"
+  );
+
   const geralWaLink = buildWhatsAppLink(
     "Olá! Vim pelo site da Oficina G4 e gostaria de mais informações sobre os planos e horários."
   );
@@ -204,7 +208,7 @@ export default function App() {
     <div id="topo" className="min-h-screen bg-[#09090B] text-white pb-20 md:pb-0">
       {/* Barra superior de destaque */}
       <div className="bg-[#FF6B00] px-4 py-2 text-center text-xs font-bold uppercase tracking-wider text-white">
-        🔥 Nova Oficina G4 no Coqueiro — Planos a partir de R$ 60/mês • Consultoria Online com vagas limitadas
+        🔥 Nova Oficina G4 no Coqueiro — Planos a partir de R$ 65/mês • Combo Emagrecimento 60 Dias disponível
       </div>
 
       {/* Header / Navbar */}
@@ -319,7 +323,7 @@ export default function App() {
               A academia de musculação e cardio onde você <strong>nunca treina sozinho</strong>.
               Espaço ampliado, professores sempre presentes, manutenção diária em todas as máquinas e
               seu treino completo na palma da mão — a partir de{" "}
-              <strong className="text-white">R$ 60/mês</strong>.
+              <strong className="text-white">R$ 65/mês</strong>.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -621,21 +625,66 @@ export default function App() {
                   </p>
                 </div>
 
-                <div className="mt-6">
-                  <a
-                    href={consultoriaWaLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackConversion("Lead_Consultoria", "Botao_ConsultarVagas")}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF6B00] px-7 py-4 text-sm font-extrabold uppercase tracking-wide text-white shadow-xl shadow-[#FF6B00]/25 transition-all hover:scale-[1.01] hover:bg-[#E55F00] sm:w-auto"
-                  >
-                    <MessageCircle className="h-5 w-5" />
-                    Quero a Consultoria por R$ 80/mês
-                  </a>
-                  <p className="mt-2.5 text-xs text-zinc-400">
-                    Atendimento individualizado via WhatsApp • Vagas controladas para manter a qualidade do chat semanal.
-                  </p>
-                </div>
+                  <div className="mt-6">
+                    <a
+                      href={consultoriaWaLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => trackConversion("Lead_Consultoria", "Botao_ConsultarVagas")}
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF6B00] px-7 py-4 text-sm font-extrabold uppercase tracking-wide text-white shadow-xl shadow-[#FF6B00]/25 transition-all hover:scale-[1.01] hover:bg-[#E55F00] sm:w-auto"
+                    >
+                      <MessageCircle className="h-5 w-5" />
+                      Quero a Consultoria por R$ 80/mês
+                    </a>
+                    <p className="mt-2.5 text-xs text-zinc-400">
+                      Atendimento individualizado via WhatsApp • Vagas controladas para manter a qualidade do chat semanal.
+                    </p>
+                  </div>
+
+                  {/* Combo Emagrecimento em 60 Dias (Musculação + Consultoria) */}
+                  <div className="mt-6 rounded-2xl border-2 border-emerald-500/50 bg-gradient-to-br from-emerald-500/15 via-[#141A17] to-[#121216] p-5 shadow-xl shadow-emerald-500/10">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500 px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-zinc-950">
+                        <Flame className="h-3 w-3" />
+                        Combo Emagrecimento em 60 Dias
+                      </span>
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+                        Boleto ou Cartão 2x
+                      </span>
+                    </div>
+                    <h3 className="mt-3 font-display text-2xl font-bold uppercase text-white">
+                      Musculação + Consultoria 360°
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-zinc-300">
+                      2 meses completos de <strong className="text-white">mensalidade presencial na Oficina G4 + Consultoria Online 360°</strong> juntos em um único pacote focado em resultado rápido.
+                    </p>
+                    <div className="mt-3 flex items-baseline gap-2">
+                      <span className="font-display text-3xl font-bold text-emerald-400">
+                        2x R$ 134,50
+                      </span>
+                      <span className="text-xs font-medium text-zinc-400">
+                        (mensalidade + consultoria inclusos)
+                      </span>
+                    </div>
+                    <a
+                      href={comboEmagrecimentoWaLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => trackConversion("Lead_Consultoria", "Botao_ComboEmagrecimento60Dias")}
+                      className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3.5 text-xs font-extrabold uppercase tracking-wide text-zinc-950 shadow-lg shadow-emerald-500/20 transition-all hover:scale-[1.01] hover:bg-emerald-400"
+                    >
+                      <MessageCircle className="h-4 w-4" />
+                      Quero o Combo 60 Dias (2x R$ 134,50)
+                    </a>
+                    <a
+                      href="/projeto60dias"
+                      onClick={() => trackConversion("Lead_Consultoria", "Link_PaginaCompleta_Projeto60Dias")}
+                      className="mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-emerald-300 transition-colors hover:border-emerald-400 hover:text-white"
+                    >
+                      Ver detalhes do Projeto 60 Dias
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
               </div>
 
               {/* 5 Entregáveis */}

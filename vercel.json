@@ -4,6 +4,10 @@
     { "source": "/suplementos/", "destination": "/suplementos.html" },
     { "source": "/embaixador", "destination": "/embaixador.html" },
     { "source": "/embaixador/", "destination": "/embaixador.html" },
+    { "source": "/projeto60dias", "destination": "/projeto60dias.html" },
+    { "source": "/projeto60dias/", "destination": "/projeto60dias.html" },
+    { "source": "/combo60dias", "destination": "/projeto60dias.html" },
+    { "source": "/combo60dias/", "destination": "/projeto60dias.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

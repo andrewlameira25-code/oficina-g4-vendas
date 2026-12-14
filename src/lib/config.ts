@@ -38,8 +38,8 @@ export const PLANOS_PRESENCIAIS: PlanoItem[] = [
   {
     id: "trimestral",
     nome: "Trimestral",
-    preco: "3x R$ 60,00",
-    subtitulo: "Melhor custo-benefício • Economize R$ 30",
+    preco: "3x R$ 68,00",
+    subtitulo: "Melhor custo-benefício • Economize R$ 21",
     destaque: "MAIS VANTAJOSO",
     featured: true,
     beneficios: [
@@ -49,12 +49,12 @@ export const PLANOS_PRESENCIAIS: PlanoItem[] = [
       "Economia garantida por 3 meses",
     ],
     mensagemWhatsApp:
-      "Olá! Vi o site da Oficina G4 e quero garantir o Plano Trimestral (3x R$ 60,00). Como faço para começar?",
+      "Olá! Vi o site da Oficina G4 e quero garantir o Plano Trimestral (3x R$ 68,00). Como faço para começar?",
   },
   {
     id: "familia",
     nome: "Família",
-    preco: "R$ 60,00",
+    preco: "R$ 65,00",
     subtitulo: "Por pessoa / mês • Treine junto e economize",
     destaque: "TREINE JUNTO",
     featured: true,
@@ -65,12 +65,12 @@ export const PLANOS_PRESENCIAIS: PlanoItem[] = [
       "Portal do Aluno individual no celular",
     ],
     mensagemWhatsApp:
-      "Olá! Vi o site da Oficina G4 e tenho interesse no Plano Família (R$ 60,00 por pessoa). Pode me explicar como funciona?",
+      "Olá! Vi o site da Oficina G4 e tenho interesse no Plano Família (R$ 65,00 por pessoa). Pode me explicar como funciona?",
   },
   {
     id: "mensal",
     nome: "Mensal",
-    preco: "R$ 70,00",
+    preco: "R$ 75,00",
     subtitulo: "Liberdade total mês a mês",
     beneficios: [
       "Sem fidelidade ou multa de cancelamento",
@@ -79,7 +79,7 @@ export const PLANOS_PRESENCIAIS: PlanoItem[] = [
       "Suporte diário dos professores",
     ],
     mensagemWhatsApp:
-      "Olá! Vi o site da Oficina G4 e quero fechar o Plano Mensal (R$ 70,00). Como faço minha matrícula?",
+      "Olá! Vi o site da Oficina G4 e quero fechar o Plano Mensal (R$ 75,00). Como faço minha matrícula?",
   },
   {
     id: "quinzenal",
@@ -97,7 +97,7 @@ export const PLANOS_PRESENCIAIS: PlanoItem[] = [
   {
     id: "semanal",
     nome: "Semanal",
-    preco: "R$ 30,00",
+    preco: "R$ 35,00",
     subtitulo: "7 dias para sentir a evolução",
     beneficios: [
       "Ótimo para testar a rotina na G4",
@@ -105,7 +105,7 @@ export const PLANOS_PRESENCIAIS: PlanoItem[] = [
       "Aparelhos revisados diariamente",
     ],
     mensagemWhatsApp:
-      "Olá! Vi o site da Oficina G4 e gostaria de fazer o Plano Semanal (R$ 30,00).",
+      "Olá! Vi o site da Oficina G4 e gostaria de fazer o Plano Semanal (R$ 35,00).",
   },
   {
     id: "diaria",

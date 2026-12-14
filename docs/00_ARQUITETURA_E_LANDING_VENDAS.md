@@ -12,6 +12,7 @@
   - `/` → `index.html` (Landing Principal — Planos Presenciais, Consultoria Online, Calculadora IMC, Mural dos Embaixadores e Agendamento de Diária)
   - `/suplementos` → `suplementos.html` (Catálogo de Suplementos isolado, sem link no menu principal, com OpenGraph exclusivo)
   - `/embaixador` → `embaixador.html` (Landing Page isolada do Projeto Embaixador G4 — 1ª Turma, contador regressivo até 10/12/2026, vagas dinâmicas e formulário direto para WhatsApp)
+  - `/projeto60dias` (alias `/combo60dias`) → `projeto60dias.html` (Landing Page isolada da campanha **Combo Projeto 60 Dias** — 7 seções completas: Hero, Dor/Identificação, 4 Pilares, Gamificação/Brinde, Equipe com Karla Lameira + Instrutores G4 + Suporte Oficial G4, FAQ e CTA Final com investimento `2x R$ 134,50` no boleto ou cartão 2x e links diretos para WhatsApp `(91) 98764-2600`)
 - **Configuração Centralizada**: `src/lib/config.ts` (`G4_CONFIG`, `PLANOS_PRESENCIAIS`, `buildWhatsAppLink`).
 - **Tracking de Conversão**: `src/lib/tracking.ts` (`trackConversion` disparando eventos de cliques em WhatsApp, Pré-Cadastro, Consultoria e Agendamento).
 
@@ -22,10 +23,10 @@
    - Proposta de valor ("A G4 mudou. Atendimento de verdade e resultado real no seu treino"), CTAs para **Planos** e **Consultoria Online 360°**, selos de confiança e **faixa de Horários de Funcionamento visível já no topo** (`Seg–Sex: 06:30–12h e 15h–22h • Sáb: 08h–12h`).
 2. **Diferenciais & Planos Presenciais**:
    - Dupla conversão por plano: **Criar Conta no Portal** (`https://g4-adm.vercel.app/cadastro?plano=...`) ou **Falar no WhatsApp**.
-   - Planos exibidos: Trimestral (`3x R$ 60`), Família (`R$ 60`), Mensal (`R$ 70`), Quinzenal (`R$ 45`), Semanal (`R$ 30`) e Diária (`R$ 15`).
-3. **Consultoria Online 360° (`#consultoria`)**:
-   - **Preço Âncora em destaque**: **`R$ 80,00 / mês`** com selo **"Direto no WhatsApp"**.
-   - **Regra de negócio**: valor de caixa separado (não entra no caixa/pré-cadastro da academia), por isso o botão direciona **exclusivamente para o WhatsApp** (`Quero a Consultoria por R$ 80/mês`).
+   - Planos exibidos (tabela atualizada 2027): Trimestral (`3x R$ 68`), Família (`R$ 65`), Mensal (`R$ 75`), Quinzenal (`R$ 45`), Semanal (`R$ 35`) e Diária (`R$ 15`).
+3. **Consultoria Online 360° + Combo Emagrecimento em 60 Dias (`#consultoria`)**:
+   - **Consultoria Online 360°**: **`R$ 80,00 / mês`** com selo **"Direto no WhatsApp"** (fechamento exclusivo via WhatsApp).
+   - **Combo Emagrecimento em 60 Dias (Musculação + Consultoria 360°)**: **`2x R$ 134,50`** (mensalidade presencial + consultoria inclusos, pagamento via **Boleto ou Cartão em 2x**), direcionando para o WhatsApp oficial.
 4. **Calculadora de IMC & Gasto Calórico (`src/components/ImcCalculator.tsx`)**:
    - Ferramenta interativa para engajamento e captura de leads.
 5. **Mural Dinâmico dos Embaixadores G4 (`src/components/MuralEmbaixadoresSection.tsx`)**:
