@@ -186,6 +186,14 @@ export function Projeto60DiasPage() {
           </p>
 
           <div className="mt-9 flex flex-col items-center justify-center gap-4">
+            <div className="mx-auto mb-2 w-full max-w-md overflow-hidden rounded-2xl border-2 border-[#FF6B00]/50 bg-[#121216] shadow-2xl shadow-[#FF6B00]/20">
+              <img
+                src="/images/og-projeto60dias.jpg"
+                alt="Combo Projeto 60 Dias — Emagrecimento em 60 Dias Oficina G4"
+                className="h-auto w-full object-cover"
+              />
+            </div>
+
             <a
               href={WA_HERO_URL}
               target="_blank"

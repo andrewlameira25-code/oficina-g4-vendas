@@ -216,7 +216,7 @@ export default function App() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
           <G4Logo />
 
-          <nav className="hidden items-center gap-7 text-sm font-medium text-zinc-300 md:flex">
+          <nav className="hidden items-center gap-6 text-sm font-medium text-zinc-300 md:flex">
             <a href="#diferenciais" className="transition-colors hover:text-[#FF6B00]">
               Diferenciais
             </a>
@@ -225,6 +225,16 @@ export default function App() {
             </a>
             <a href="#consultoria" className="transition-colors hover:text-[#FF6B00]">
               Consultoria Online
+            </a>
+            <a
+              href="/projeto60dias"
+              onClick={() => trackConversion("Lead_Consultoria", "Header_Projeto60Dias")}
+              className="inline-flex items-center gap-1.5 font-bold text-white transition-colors hover:text-[#FF6B00]"
+            >
+              Projeto 60 Dias
+              <span className="rounded-full bg-[#FF6B00] px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-white">
+                NOVO
+              </span>
             </a>
             <a href="#faq" className="transition-colors hover:text-[#FF6B00]">
               Dúvidas
@@ -277,6 +287,19 @@ export default function App() {
               </a>
               <a href="#consultoria" onClick={() => setMobileMenuOpen(false)} className="py-1.5 text-[#FF6B00]">
                 Consultoria Online 360°
+              </a>
+              <a
+                href="/projeto60dias"
+                onClick={() => {
+                  trackConversion("Lead_Consultoria", "MobileMenu_Projeto60Dias");
+                  setMobileMenuOpen(false);
+                }}
+                className="inline-flex items-center gap-2 py-1.5 font-bold text-white"
+              >
+                🔥 Projeto 60 Dias
+                <span className="rounded-full bg-[#FF6B00] px-2 py-0.5 text-[10px] font-extrabold uppercase text-white">
+                  NOVO
+                </span>
               </a>
               <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="py-1.5">
                 Perguntas Frequentes
