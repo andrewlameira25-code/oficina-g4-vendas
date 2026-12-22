@@ -1,25 +1,4 @@
 import { useState } from "react";
-import {
-  Flame,
-  Dumbbell,
-  Utensils,
-  Pill,
-  Footprints,
-  Trophy,
-  ChevronDown,
-  MessageCircle,
-  MapPin,
-  Phone,
-  CheckCircle2,
-  XCircle,
-  Sparkles,
-  ArrowRight,
-  Gift,
-  Users,
-  ShieldCheck,
-  CreditCard,
-  Calendar,
-} from "lucide-react";
 import { G4_CONFIG } from "../lib/config";
 import { trackConversion } from "../lib/tracking";
 
@@ -36,92 +15,103 @@ const WA_FINAL_URL =
   );
 
 const DORES = [
-  "Começa a dieta na segunda e desiste na quarta?",
-  "Treina, treina, mas não vê o corpo mudar no espelho?",
-  "Sente que treina sozinha e perde a motivação?",
+  {
+    numero: "01",
+    titulo: "Treino sem evolução há meses",
+    descricao:
+      "Você vai para a academia, faz os mesmos aparelhos e sente que o corpo não responde mais.",
+  },
+  {
+    numero: "02",
+    titulo: "Dieta restritiva que não dura até quarta-feira",
+    descricao:
+      "Cardápios impossíveis para a sua rotina acabam em culpa e desistência logo na primeira semana.",
+  },
+  {
+    numero: "03",
+    titulo: "Falta de acompanhamento próximo no salão",
+    descricao:
+      "Receber uma ficha genérica e treinar sozinha sem ninguém corrigindo postura e carga.",
+  },
 ];
 
 const PILARES = [
   {
     numero: "1",
-    emoji: "🏋️",
-    icon: Dumbbell,
-    titulo: "TREINO DIRECIONADO AO SEU PERFIL",
+    titulo: "Treino direcionado e periodizado",
+    tag: "Presencial + Portal",
     descricao:
-      "Esqueça treinos genéricos da internet. Você receberá uma periodização de 60 dias (dividida em 3 fases) baseada no seu objetivo: Emagrecimento, Hipertrofia, Longevidade ou Reabilitação.",
+      "Ficha montada para o seu objetivo (emagrecimento, definição, hipertrofia ou reabilitação), com progressão de carga e acompanhamento no Portal do Aluno.",
   },
   {
     numero: "2",
-    emoji: "🍽️",
-    icon: Utensils,
-    titulo: "DIETA INDIVIDUAL E PRÁTICA",
+    titulo: "Rotina alimentar prática",
+    tag: "Sem radicalismo",
     descricao:
-      "Metas calóricas e de macronutrientes ajustadas para a sua rotina. Sem terrorismo nutricional, sem passar fome, com foco em resultados sustentáveis.",
+      "Estratégia alimentar ajustada ao que você realmente come no dia a dia, para manter constância sem abrir mão da sua vida social.",
   },
   {
     numero: "3",
-    emoji: "💊",
-    icon: Pill,
-    titulo: "SUPLEMENTAÇÃO COM DESCONTO EXCLUSIVO",
+    titulo: "Suplementação com desconto exclusivo",
+    tag: "Loja G4",
     descricao:
-      "Potencialize seus resultados com a suplementação certa. Participantes do COMBO 60 DIAS têm desconto especial na loja da G4. Sem códigos, sem complicação: basta chegar na recepção da academia e dizer o seu nome para garantir o desconto na hora.",
+      "Participantes do Combo 60 Dias têm condição especial na loja da academia. Basta informar seu nome na recepção para garantir o desconto na hora.",
   },
   {
     numero: "4",
-    emoji: "🏃‍♀️",
-    icon: Footprints,
-    titulo: "G4 MOVIMENT (TREINO FORA DAS 4 PAREDES)",
+    titulo: "G4 Moviment ao ar livre",
+    tag: "Comunidade",
     descricao:
-      "Eventos exclusivos de circuito, corrida e caminhada no bairro Orlando Lobato (3km). Foco em descontração, comunidade e queima calórica ao ar livre.",
+      "Aulões, caminhadas, corridas e treinos funcionais em grupo para quebrar a rotina e manter o compromisso ativo até o fim do ciclo.",
   },
 ];
 
 const BRINDES = [
-  "Camiseta exclusiva",
-  "Shaker G4",
-  "Desconto em Suplementos",
-  "Isenção de Matrícula para uma amiga",
+  "Camiseta exclusiva G4",
+  "Shaker oficial G4",
+  "Desconto extra em suplementos",
+  "Isenção de matrícula para uma amiga",
 ];
 
 const EQUIPE = [
   {
-    iniciais: "KL",
     nome: "Karla Lameira",
     cargo: "Personal Trainer",
-    descricao: "Personal Atleta • Periodização de treinos, acompanhamento técnico e suporte direto na sua evolução.",
-    destaque: "bg-[#FF6B00] text-white",
+    destaque: true,
+    descricao:
+      "Personal Atleta. Responsável pela periodização dos treinos, acompanhamento técnico e ajustes diretos na sua evolução.",
   },
   {
-    iniciais: "G4",
     nome: "Equipe de Instrutores G4",
     cargo: "Salão & Execução",
-    descricao: "Correção de movimentos, ajustes de treino e suporte diário no salão.",
-    destaque: "bg-zinc-900 text-[#FF6B00]",
+    destaque: false,
+    descricao:
+      "Correção de movimentos, segurança nas cargas e suporte presencial em todos os horários de treino.",
   },
   {
-    iniciais: "VIP",
     nome: "Suporte Oficial G4",
-    cargo: "Acompanhamento & Comunidade",
-    descricao: "Grupo exclusivo, acompanhamento das metas, eventos G4 Moviment e avaliações.",
-    destaque: "bg-zinc-800 text-white",
+    cargo: "Comunidade & Metas",
+    destaque: false,
+    descricao:
+      "Grupo exclusivo do desafio, acompanhamento das avaliações físicas e organização dos encontros G4 Moviment.",
   },
 ];
 
 const FAQ_ITEMS = [
   {
-    pergunta: "1. Preciso ser matriculada na Oficina G4 para participar?",
+    pergunta: "1. Preciso já ser aluna da Oficina G4 para participar?",
     resposta:
-      "Sim! O Combo Projeto 60 Dias é exclusivo para alunas matriculadas na Oficina G4. Se você ainda não treina conosco, não se preocupe: sua matrícula e os 2 meses de mensalidade presencial já estão inclusos no Combo (2x R$ 134,50) — você faz tudo de uma vez pelo WhatsApp.",
+      "Não necessariamente. Sua matrícula e os 2 meses de mensalidade presencial já estão inclusos no Combo (2x R$ 134,50). Quem já treina na G4 também pode aderir direto pelo WhatsApp.",
   },
   {
-    pergunta: "2. E se eu tiver uma lesão ou for iniciante?",
+    pergunta: "2. E se eu for iniciante ou tiver alguma lesão?",
     resposta:
-      "O treino é adaptado para o seu perfil (incluindo Reabilitação e Longevidade). A segurança e a execução correta vêm sempre em primeiro lugar.",
+      "O treino é adaptado ao seu histórico e nível atual, incluindo protocolos de reabilitação e longevidade. A execução correta vem sempre antes da carga.",
   },
   {
-    pergunta: "3. Como funciona a matrícula e o pagamento?",
+    pergunta: "3. Como funciona o pagamento e quando começa?",
     resposta:
-      "Tudo é feito de forma rápida e descomplicada pelo nosso atendimento oficial no WhatsApp. O Combo Projeto 60 Dias custa 2x de R$ 134,50 (mensalidade + consultoria inclusos), no boleto ou cartão em 2x.",
+      "A turma começa no dia 10 de Janeiro. O combo custa 2x R$ 134,50 (boleto ou cartão em 2x) com matrícula rápida direto pelo WhatsApp oficial.",
   },
 ];
 
@@ -129,393 +119,370 @@ export function Projeto60DiasPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-white pb-20 md:pb-0">
-      {/* Barra superior minimalista */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#09090B]/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-          <a href="/" className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#FF6B00] font-display text-lg font-bold text-white shadow-lg shadow-[#FF6B00]/25">
+    <div className="min-h-screen bg-[#0B0B0D] text-zinc-100 font-sans antialiased pb-20 md:pb-0">
+      {/* Cabeçalho fixo enxuto */}
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0B0B0D]/95 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+          <a href="/" className="flex items-center gap-3">
+            <span className="flex h-8 w-8 items-center justify-center rounded bg-[#FF6B00] font-display text-base font-bold text-white">
               G4
-            </div>
-            <div className="leading-none">
-              <span className="block font-display text-base font-bold uppercase tracking-wider text-white">
-                Oficina <span className="text-[#FF6B00]">G4</span>
-              </span>
-              <span className="block text-[10px] font-semibold uppercase tracking-widest text-zinc-400">
-                Combo Projeto 60 Dias
-              </span>
-            </div>
+            </span>
+            <span className="font-display text-base font-semibold uppercase tracking-wider text-white">
+              Oficina <span className="text-[#FF6B00]">G4</span>
+            </span>
           </a>
+
+          <nav className="hidden md:flex items-center gap-7 text-xs font-medium uppercase tracking-wider text-zinc-400">
+            <a href="#metodo" className="transition-colors hover:text-white">
+              O Método
+            </a>
+            <a href="#desafio" className="transition-colors hover:text-white">
+              Desafio &amp; Brindes
+            </a>
+            <a href="#equipe" className="transition-colors hover:text-white">
+              Equipe
+            </a>
+            <a href="#duvidas" className="transition-colors hover:text-white">
+              Dúvidas
+            </a>
+          </nav>
 
           <a
             href={WA_HERO_URL}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackConversion("Lead_Consultoria", "Projeto60Dias_Header_WhatsApp")}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#FF6B00] px-4 py-2 text-xs font-extrabold uppercase tracking-wide text-white shadow-lg shadow-[#FF6B00]/20 transition-all hover:bg-[#E55F00]"
+            className="rounded bg-[#FF6B00] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#e55f00]"
           >
-            <MessageCircle className="h-4 w-4" />
-            <span className="hidden sm:inline">Garantir Minha Vaga</span>
-            <span className="sm:hidden">Garantir Vaga</span>
+            Garantir vaga
           </a>
         </div>
       </header>
 
-      {/* SEÇÃO 1: HERO / TOPO DA PÁGINA */}
-      <section className="relative overflow-hidden border-b border-white/10">
-        <div
-          className="absolute inset-0 bg-cover bg-center opacity-30"
-          style={{ backgroundImage: "url('/images/cardio.jpg')" }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#09090B]/85 via-[#09090B]/80 to-[#09090B]" />
-        <div className="pointer-events-none absolute -top-24 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-[#FF6B00]/25 blur-[130px]" />
+      {/* 1. HERO ASSIMÉTRICO (12 colunas) */}
+      <section className="border-b border-white/10">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-12 md:items-center md:py-20">
+          <div className="md:col-span-7">
+            <div className="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.14em] text-zinc-400">
+              <span className="text-[#FF6B00]">Combo Projeto 60 Dias</span>
+              <span aria-hidden="true">/</span>
+              <span>Início em 10 de Janeiro</span>
+            </div>
 
-        <div className="relative mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 md:py-24">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#FF6B00]/50 bg-[#FF6B00]/15 px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-[#FF6B00]">
-            <Flame className="h-3.5 w-3.5" />
-            Combo Projeto 60 Dias • Oficina G4
+            <h1 className="mt-4 font-display text-4xl font-bold uppercase leading-[1.03] tracking-tight text-white sm:text-5xl lg:text-6xl">
+              60 dias de treino, dieta e acompanhamento de verdade.
+            </h1>
+
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-300 sm:text-lg">
+              Um ciclo fechado de dois meses na Oficina G4 para você parar de treinar no improviso. Inclui mensalidade presencial, periodização com Personal Trainer, rotina alimentar prática e os encontros do G4 Moviment.
+            </p>
+
+            <div className="mt-8 flex flex-col gap-5 border-t border-white/10 pt-7 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-widest text-zinc-400">
+                  Investimento do combo
+                </p>
+                <p className="mt-0.5 font-display text-3xl font-bold text-white">
+                  2x <span className="text-[#FF6B00]">R$ 134,50</span>
+                </p>
+                <p className="text-xs text-zinc-400">Boleto ou cartão em 2x • Vagas limitadas</p>
+              </div>
+
+              <a
+                href={WA_HERO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackConversion("Lead_Consultoria", "Projeto60Dias_Hero_CTA")}
+                className="inline-flex items-center justify-center gap-2 rounded bg-[#FF6B00] px-6 py-4 text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#e55f00]"
+              >
+                <span>Fazer matrícula no WhatsApp</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
           </div>
 
-          <h1 className="font-display text-4xl font-bold uppercase leading-[1.06] tracking-tight text-white sm:text-5xl md:text-6xl">
-            <span className="text-[#FF6B00]">60 DIAS</span> PARA CONSTRUIR A MELHOR VERSÃO DE{" "}
-            <span className="text-[#FF6B00]">VOCÊ MESMA.</span>
-          </h1>
-
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-zinc-200 sm:text-lg">
-            Chega de treinar sem direção. O <strong className="text-white">COMBO PROJETO 60 DIAS</strong> da Oficina G4 é o método completo com{" "}
-            <strong className="text-white">treino, dieta, suplementação e eventos ao ar livre</strong> para você sair da inércia e ter resultados reais.
-          </p>
-
-          <div className="mt-9 flex flex-col items-center justify-center gap-4">
-            <div className="mx-auto mb-2 w-full max-w-md overflow-hidden rounded-2xl border-2 border-[#FF6B00]/50 bg-[#121216] shadow-2xl shadow-[#FF6B00]/20">
+          <div className="md:col-span-5">
+            <figure className="overflow-hidden rounded-lg border border-white/10 bg-[#141418]">
               <img
                 src="/images/og-projeto60dias.jpg"
-                alt="Combo Projeto 60 Dias — Emagrecimento em 60 Dias Oficina G4"
-                className="h-auto w-full object-cover"
+                alt="Combo Projeto 60 Dias — Oficina G4 Academia"
+                className="aspect-square w-full object-cover"
               />
-            </div>
-
-            <a
-              href={WA_HERO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackConversion("Lead_Consultoria", "Projeto60Dias_Hero_CTA")}
-              className="inline-flex w-full max-w-xl items-center justify-center gap-2.5 rounded-2xl bg-[#FF6B00] px-8 py-5 text-sm font-extrabold uppercase tracking-wide text-white shadow-2xl shadow-[#FF6B00]/35 transition-all hover:scale-[1.02] hover:bg-[#E55F00] sm:w-auto sm:text-base"
-            >
-              <span>👉 QUERO GARANTIR MINHA VAGA NO COMBO 60 DIAS</span>
-              <ArrowRight className="h-5 w-5 shrink-0" />
-            </a>
-
-            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-semibold text-zinc-300">
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-[#FF6B00]" />
-                Mensalidade + Consultoria 360° inclusos
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <CreditCard className="h-4 w-4 text-[#FF6B00]" />
-                2x R$ 134,50 no Boleto ou Cartão 2x
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-white">
-                <Calendar className="h-4 w-4 text-[#FF6B00]" />
-                Início: 10 de Janeiro
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Sparkles className="h-4 w-4 text-[#FF6B00]" />
-                Vagas Limitadas
-              </span>
-            </div>
+              <figcaption className="flex items-center justify-between border-t border-white/10 px-4 py-3 text-xs text-zinc-400">
+                <span>Turma de Janeiro • 60 dias</span>
+                <span className="font-semibold text-white">Início: 10/01</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
 
-      {/* SEÇÃO 2: A DOR / IDENTIFICAÇÃO (Fundo Branco, Texto Preto) */}
-      <section className="bg-white py-16 text-zinc-950 md:py-20">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6">
-          <div className="text-center">
-            <span className="text-xs font-extrabold uppercase tracking-widest text-[#FF6B00]">
-              Identificação
-            </span>
-            <h2 className="mt-2 font-display text-3xl font-bold uppercase tracking-tight text-zinc-950 sm:text-4xl">
-              Você já se sentiu assim?
+      {/* 2. IDENTIFICAÇÃO EM LISTA EDITORIAL */}
+      <section className="bg-[#F5F4F0] py-16 text-zinc-900 md:py-20">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#FF6B00]">
+              Por que a maioria desiste
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-bold uppercase leading-tight text-zinc-950 sm:text-4xl">
+              Você não precisa de mais uma segunda-feira. Precisa de direção.
             </h2>
+            <p className="mt-4 text-sm leading-relaxed text-zinc-600 sm:text-base">
+              Quando falta método e cobrança saudável, o treino vira obrigação solitária. O Projeto 60 Dias organiza o seu caminho do primeiro ao último dia.
+            </p>
           </div>
 
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
-            {DORES.map((dor) => (
-              <div
-                key={dor}
-                className="flex items-start gap-3 rounded-2xl border border-zinc-200 bg-zinc-50 p-5 shadow-sm"
-              >
-                <XCircle className="mt-0.5 h-6 w-6 shrink-0 text-red-500" />
-                <p className="text-sm font-semibold leading-relaxed text-zinc-800 sm:text-base">
-                  {dor}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-10 rounded-2xl border-l-4 border-[#FF6B00] bg-zinc-950 p-6 text-center text-white shadow-xl sm:p-8">
-            <p className="text-base leading-relaxed text-zinc-200 sm:text-lg">
-              Se você respondeu <strong className="text-[#FF6B00]">"sim"</strong> para alguma dessas,{" "}
-              <strong className="text-white">o problema não é você.</strong> O problema é a falta de um método e de uma comunidade que te empurre para frente.
-            </p>
-            <p className="mt-3 font-display text-xl font-bold uppercase tracking-wide text-[#FF6B00] sm:text-2xl">
-              É por isso que a Oficina G4 criou o COMBO PROJETO 60 DIAS.
-            </p>
+          <div className="md:col-span-7">
+            <ul className="divide-y divide-zinc-300 border-t border-b border-zinc-300">
+              {DORES.map((dor) => (
+                <li key={dor.numero} className="flex gap-5 py-5">
+                  <span className="font-display text-lg font-bold text-[#FF6B00]">{dor.numero}</span>
+                  <div>
+                    <h3 className="text-base font-semibold text-zinc-950">{dor.titulo}</h3>
+                    <p className="mt-1 text-sm text-zinc-600">{dor.descricao}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* SEÇÃO 3: A SOLUÇÃO / OS 4 PILARES (Fundo Preto, Texto Branco e Laranja) */}
-      <section className="bg-[#09090B] py-16 text-white md:py-24">
+      {/* 3. OS 4 PILARES DO MÉTODO */}
+      <section id="metodo" className="bg-[#0B0B0D] py-16 text-white md:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="mx-auto max-w-2xl text-center">
-            <span className="text-xs font-extrabold uppercase tracking-widest text-[#FF6B00]">
-              Método Completo em 4 Pilares
-            </span>
-            <h2 className="mt-2 font-display text-3xl font-bold uppercase tracking-tight text-white sm:text-4xl">
-              O QUE ESTÁ INCLUSO NO SEU COMBO?
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
-              Não é apenas uma ficha de treino. É um <strong className="text-white">ecossistema completo de transformação</strong>:
-            </p>
+          <div className="grid gap-10 md:grid-cols-12 md:items-end">
+            <div className="md:col-span-7">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#FF6B00]">
+                O que está incluso
+              </p>
+              <h2 className="mt-2 font-display text-3xl font-bold uppercase leading-tight sm:text-4xl">
+                Quatro frentes trabalhando juntas pelos seus próximos 60 dias.
+              </h2>
+            </div>
+            <div className="md:col-span-5">
+              <p className="text-sm leading-relaxed text-zinc-400">
+                Tudo o que você precisa dentro e fora do salão, sem taxas escondidas e com acesso integral à estrutura da Oficina G4.
+              </p>
+            </div>
           </div>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {PILARES.map((pilar) => {
-              const Icon = pilar.icon;
-              return (
-                <article
-                  key={pilar.numero}
-                  className="group rounded-2xl border border-white/10 bg-[#121216] p-6 transition-all hover:border-[#FF6B00]/60 sm:p-7"
-                >
-                  <div className="flex items-center justify-between gap-4">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#FF6B00]/15 text-[#FF6B00]">
-                      <Icon className="h-6 w-6" />
-                    </div>
-                    <span className="font-display text-3xl font-bold text-[#FF6B00]/40">
-                      0{pilar.numero}
+          <div className="mt-12 grid gap-8 md:grid-cols-12 md:items-start">
+            <div className="md:col-span-5">
+              <div className="overflow-hidden rounded-lg border border-white/10">
+                <img
+                  src="/images/projeto60-pilares.jpg"
+                  alt="Os 4 pilares do Combo Projeto 60 Dias — Treino, Dieta, Suplementação e G4 Moviment"
+                  className="h-auto w-full object-cover"
+                />
+              </div>
+              <p className="mt-3 text-xs text-zinc-500">
+                Salão Oficina G4 — Seg a Sex: 06h30–12h e 15h–22h • Sáb: 08h–12h
+              </p>
+            </div>
+
+            <div className="md:col-span-7 divide-y divide-white/10 border-t border-b border-white/10">
+              {PILARES.map((pilar) => (
+                <div key={pilar.numero} className="py-6">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <h3 className="font-display text-xl font-semibold uppercase text-white">
+                      {pilar.numero}. {pilar.titulo}
+                    </h3>
+                    <span className="shrink-0 text-xs font-semibold uppercase tracking-wider text-[#FF6B00]">
+                      {pilar.tag}
                     </span>
                   </div>
-
-                  <h3 className="mt-5 font-display text-2xl font-bold uppercase tracking-wide text-white">
-                    <span className="mr-1.5">{pilar.emoji}</span>
-                    <span className="text-[#FF6B00]">{pilar.numero}.</span> {pilar.titulo}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-zinc-300 sm:text-base">
-                    {pilar.descricao}
-                  </p>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* SEÇÃO 4: O DIFERENCIAL / GAMIFICAÇÃO (Fundo Laranja, Texto Preto) */}
-      <section className="bg-[#FF6B00] py-16 text-zinc-950 md:py-20">
-        <div className="mx-auto max-w-5xl px-4 text-center sm:px-6">
-          <div className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-zinc-950 text-[#FF6B00] shadow-xl">
-            <Trophy className="h-7 w-7" />
-          </div>
-
-          <h2 className="mt-5 font-display text-3xl font-bold uppercase tracking-tight text-zinc-950 sm:text-5xl">
-            🏆 QUEM BATE A META, GANHA!
-          </h2>
-
-          <p className="mx-auto mt-4 max-w-3xl text-base font-medium leading-relaxed text-zinc-900 sm:text-lg">
-            O <strong>COMBO 60 DIAS</strong> é um desafio de disciplina. Se você cumprir as regras do jogo (frequência nos treinos, participação nos eventos <strong>G4 MOVIMENT</strong> e avaliações), você garante um{" "}
-            <strong className="underline decoration-zinc-950/60 underline-offset-4">
-              BRINDE EXCLUSIVO DA ACADEMIA G4
-            </strong>{" "}
-            ao final do ciclo!
-          </p>
-
-          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {BRINDES.map((brinde) => (
-              <div
-                key={brinde}
-                className="flex items-center justify-center gap-2 rounded-xl bg-zinc-950 px-4 py-3.5 text-sm font-bold text-white shadow-lg"
-              >
-                <Gift className="h-4 w-4 shrink-0 text-[#FF6B00]" />
-                <span>{brinde}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SEÇÃO 5: QUEM VAI TE ACOMPANHAR (Fundo Branco, Avatares arredondados da equipe) */}
-      <section className="bg-white py-16 text-zinc-950 md:py-20">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6">
-          <div className="text-center">
-            <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-[#FF6B00]">
-              <Users className="h-4 w-4" />
-              Time Oficial Oficina G4
-            </span>
-            <h2 className="mt-2 font-display text-3xl font-bold uppercase tracking-tight text-zinc-950 sm:text-4xl">
-              VOCÊ NÃO ESTÁ SOZINHA NESSA JORNADA
-            </h2>
-          </div>
-
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {EQUIPE.map((membro) => (
-              <div
-                key={membro.nome}
-                className="flex flex-col items-center rounded-2xl border border-zinc-200 bg-zinc-50 p-6 text-center shadow-sm transition-all hover:border-[#FF6B00]/60 hover:shadow-md"
-              >
-                <div
-                  className={`flex h-20 w-20 items-center justify-center rounded-full font-display text-2xl font-bold shadow-lg ring-4 ring-[#FF6B00]/20 ${membro.destaque}`}
-                >
-                  {membro.iniciais}
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-400">{pilar.descricao}</p>
                 </div>
-                <h3 className="mt-4 font-display text-xl font-bold uppercase text-zinc-950">
-                  {membro.nome}
-                </h3>
-                <span className="mt-1 rounded-full bg-[#FF6B00]/10 px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-[#FF6B00]">
-                  {membro.cargo}
-                </span>
-                <p className="mt-3 text-sm leading-relaxed text-zinc-600">{membro.descricao}</p>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* SEÇÃO 6: PERGUNTAS FREQUENTES (Fundo Cinza Claro) */}
-      <section className="bg-zinc-100 py-16 text-zinc-950 md:py-20">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <div className="text-center">
-            <span className="text-xs font-extrabold uppercase tracking-widest text-[#FF6B00]">
-              Tire suas dúvidas
-            </span>
-            <h2 className="mt-2 font-display text-3xl font-bold uppercase tracking-tight text-zinc-950 sm:text-4xl">
-              Ainda tem dúvidas?
-            </h2>
-          </div>
+      {/* 4. DESAFIO & BRINDES */}
+      <section id="desafio" className="border-t border-white/10 bg-[#121216] py-16 text-white md:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="grid gap-10 md:grid-cols-12 md:items-center">
+            <div className="md:col-span-6">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#FF6B00]">
+                Meta dos 60 dias
+              </p>
+              <h2 className="mt-2 font-display text-3xl font-bold uppercase leading-tight sm:text-4xl">
+                Quem cumpre o combinado fecha o ciclo com brinde oficial.
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-zinc-300 sm:text-base">
+                Mantendo sua frequência nos treinos, participando dos encontros do{" "}
+                <strong>G4 Moviment</strong> e realizando as avaliações do ciclo, você desbloqueia um benefício real ao final dos 60 dias:
+              </p>
 
-          <div className="mt-10 space-y-3">
-            {FAQ_ITEMS.map((item, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div
-                  key={item.pergunta}
-                  className="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-zinc-900 transition-colors hover:bg-zinc-50 sm:text-base"
+              <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {BRINDES.map((brinde) => (
+                  <div
+                    key={brinde}
+                    className="rounded border border-white/10 bg-[#0B0B0D] px-4 py-3 text-sm font-medium text-zinc-200"
                   >
-                    <span>{item.pergunta}</span>
-                    <ChevronDown
-                      className={`h-5 w-5 shrink-0 text-[#FF6B00] transition-transform ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
-                  {isOpen && (
-                    <div className="border-t border-zinc-100 px-5 py-4 text-sm leading-relaxed text-zinc-600">
-                      {item.resposta}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+                    {brinde}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="md:col-span-6">
+              <div className="overflow-hidden rounded-lg border border-white/10">
+                <img
+                  src="/images/projeto60-brindes.jpg"
+                  alt="Brindes oficiais Oficina G4 — Shaker, Camiseta e Suplementos"
+                  className="aspect-video w-full object-cover"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* SEÇÃO 7: CTA FINAL / RODAPÉ (Fundo Preto, Texto Branco) */}
-      <section className="relative overflow-hidden bg-[#09090B] py-16 text-white md:py-24">
-        <div className="pointer-events-none absolute bottom-0 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-[#FF6B00]/20 blur-[130px]" />
-
-        <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6">
-          <h2 className="font-display text-3xl font-bold uppercase leading-tight text-white sm:text-5xl">
-            A DISCIPLINA DE HOJE É A <span className="text-[#FF6B00]">LIBERDADE DE AMANHÃ.</span>
-          </h2>
-
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-zinc-300 sm:text-base">
-            As vagas para o <strong className="text-white">COMBO PROJETO 60 DIAS</strong> são limitadas para garantirmos a qualidade do acompanhamento. Não deixe para a próxima segunda-feira.
-          </p>
-
-          {/* Box de Investimento */}
-          <div className="mx-auto mt-8 max-w-lg rounded-2xl border-2 border-[#FF6B00]/60 bg-gradient-to-b from-[#FF6B00]/15 via-[#121216] to-[#121216] p-6 shadow-2xl shadow-[#FF6B00]/15">
-            <div className="flex flex-wrap items-center justify-center gap-2">
-              <span className="rounded-full bg-[#FF6B00] px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white">
-                Combo Completo • 60 Dias
-              </span>
-              <span className="rounded-full bg-white/10 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white">
-                Início: 10 de Janeiro
-              </span>
-              <span className="rounded-full bg-emerald-500/15 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-emerald-400">
-                Boleto ou Cartão 2x
-              </span>
+      {/* 5. EQUIPE REAL */}
+      <section id="equipe" className="bg-white py-16 text-zinc-900 md:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="grid gap-10 md:grid-cols-12 md:items-center">
+            <div className="md:col-span-5">
+              <div className="overflow-hidden rounded-lg border border-zinc-200">
+                <img
+                  src="/images/projeto60-personal.jpg"
+                  alt="Acompanhamento de Personal Trainer na Oficina G4"
+                  className="h-auto w-full object-cover"
+                />
+              </div>
             </div>
 
-            <div className="mt-4 flex items-baseline justify-center gap-2">
-              <span className="font-display text-5xl font-bold text-[#FF6B00]">2x R$ 134,50</span>
+            <div className="md:col-span-7">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#FF6B00]">
+                Quem acompanha você
+              </p>
+              <h2 className="mt-2 font-display text-3xl font-bold uppercase leading-tight text-zinc-950 sm:text-4xl">
+                Atendimento próximo de quem está no salão todos os dias.
+              </h2>
+
+              <div className="mt-8 divide-y divide-zinc-200 border-t border-b border-zinc-200">
+                {EQUIPE.map((membro) => (
+                  <div key={membro.nome} className="py-5">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="text-lg font-bold text-zinc-950">{membro.nome}</h3>
+                      <span
+                        className={`text-xs font-semibold uppercase tracking-wider ${
+                          membro.destaque ? "text-[#FF6B00]" : "text-zinc-500"
+                        }`}
+                      >
+                        {membro.cargo}
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-sm text-zinc-600">{membro.descricao}</p>
+                  </div>
+                ))}
+              </div>
             </div>
-            <p className="mt-2 text-xs font-medium text-zinc-300 sm:text-sm">
-              Mensalidade presencial na Oficina G4 + Consultoria Online 360° + Desconto Exclusivo em Suplementos + G4 Moviment inclusos.
+          </div>
+        </div>
+      </section>
+
+      {/* 6. FAQ + FECHAMENTO OBJETIVO */}
+      <section id="duvidas" className="border-t border-zinc-200 bg-[#F5F4F0] py-16 text-zinc-900 md:py-20">
+        <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 md:grid-cols-12">
+          <div className="md:col-span-7">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#FF6B00]">
+              Dúvidas frequentes
             </p>
-            <div className="mt-4 inline-flex items-center gap-1.5 text-xs text-zinc-400">
-              <ShieldCheck className="h-4 w-4 text-emerald-400" />
-              Matrícula rápida direto pelo WhatsApp oficial
+            <h2 className="mt-2 font-display text-3xl font-bold uppercase text-zinc-950">
+              Antes de garantir sua vaga
+            </h2>
+
+            <div className="mt-7 divide-y divide-zinc-300 border-t border-b border-zinc-300">
+              {FAQ_ITEMS.map((item, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div key={item.pergunta} className="py-4">
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      className="flex w-full items-center justify-between gap-4 text-left text-sm font-semibold text-zinc-950 sm:text-base"
+                    >
+                      <span>{item.pergunta}</span>
+                      <span
+                        className={`text-lg font-bold text-[#FF6B00] transition-transform ${
+                          isOpen ? "rotate-45" : ""
+                        }`}
+                      >
+                        +
+                      </span>
+                    </button>
+                    {isOpen && (
+                      <p className="mt-2.5 text-sm leading-relaxed text-zinc-600">{item.resposta}</p>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
 
-          <div className="mt-8">
-            <a
-              href={WA_FINAL_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackConversion("Lead_Consultoria", "Projeto60Dias_Final_CTA")}
-              className="inline-flex w-full max-w-xl items-center justify-center gap-2.5 rounded-2xl bg-[#FF6B00] px-8 py-5 text-sm font-extrabold uppercase tracking-wide text-white shadow-2xl shadow-[#FF6B00]/35 transition-all hover:scale-[1.02] hover:bg-[#E55F00] sm:w-auto sm:text-base"
-            >
-              <span>👉 FALAR COM A EQUIPE G4 E PREENCHER A MATRÍCULA</span>
-              <ArrowRight className="h-5 w-5 shrink-0" />
-            </a>
-          </div>
+          <div className="md:col-span-5">
+            <div className="rounded-lg border border-zinc-800 bg-[#0B0B0D] p-7 text-white">
+              <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                <span>Turma de Janeiro</span>
+                <span className="text-[#FF6B00]">Início: 10/01</span>
+              </div>
 
-          {/* Rodapé */}
-          <footer className="mt-16 border-t border-white/10 pt-8 text-center">
-            <p className="font-display text-lg font-bold uppercase tracking-wider text-white">
-              Oficina <span className="text-[#FF6B00]">G4</span> | Disciplina • Força • Comunidade
-            </p>
-            <div className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-zinc-400 sm:text-sm">
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-4 w-4 text-[#FF6B00]" />
-                Belém, PA
-              </span>
+              <h3 className="mt-3 font-display text-2xl font-bold uppercase text-white">
+                Combo Projeto 60 Dias
+              </h3>
+              <p className="mt-2 text-sm text-zinc-400">
+                2 meses de academia presencial + periodização Personal + rotina alimentar + desconto em suplementos + G4 Moviment.
+              </p>
+
+              <div className="mt-6 border-t border-white/10 pt-5">
+                <p className="text-xs uppercase tracking-wider text-zinc-400">Valor total parcelado</p>
+                <p className="mt-1 font-display text-4xl font-bold text-white">
+                  2x <span className="text-[#FF6B00]">R$ 134,50</span>
+                </p>
+                <p className="mt-1 text-xs text-zinc-400">No boleto ou cartão de crédito em 2x</p>
+              </div>
+
               <a
                 href={WA_FINAL_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-[#FF6B00]"
+                onClick={() => trackConversion("Lead_Consultoria", "Projeto60Dias_Final_CTA")}
+                className="mt-6 flex w-full items-center justify-center gap-2 rounded bg-[#FF6B00] px-5 py-3.5 text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#e55f00]"
               >
-                <Phone className="h-4 w-4 text-[#FF6B00]" />
-                {G4_CONFIG.whatsappPrincipalFormatado}
+                <span>Garantir vaga pelo WhatsApp</span>
+                <span aria-hidden="true">→</span>
               </a>
+
+              <p className="mt-4 text-center text-xs text-zinc-500">
+                {G4_CONFIG.endereco} • (91) 98764-2600
+              </p>
             </div>
-            <p className="mt-4 text-[11px] text-zinc-500">
-              © {new Date().getFullYear()} Oficina G4 Academia. Todos os direitos reservados.
-            </p>
-          </footer>
+          </div>
         </div>
       </section>
 
-      {/* Barra fixa mobile para máxima conversão no 4G/5G */}
-      <div className="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-[#09090B]/95 p-3 backdrop-blur-md md:hidden">
+      <footer className="border-t border-white/10 bg-[#0B0B0D] py-8 text-center text-xs text-zinc-500">
+        <p className="font-display text-sm font-semibold uppercase tracking-wider text-zinc-300">
+          Oficina <span className="text-[#FF6B00]">G4</span> Academia
+        </p>
+        <p className="mt-1">{G4_CONFIG.endereco} • Início do ciclo: 10 de Janeiro</p>
+      </footer>
+
+      {/* Barra fixa mobile */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/15 bg-[#0B0B0D]/95 p-3 backdrop-blur md:hidden">
         <a
           href={WA_FINAL_URL}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() => trackConversion("Lead_Consultoria", "Projeto60Dias_MobileBar_CTA")}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF6B00] py-3.5 text-center text-xs font-extrabold uppercase tracking-wide text-white shadow-lg shadow-[#FF6B00]/30"
+          onClick={() => trackConversion("Lead_Consultoria", "Projeto60Dias_Mobile_Sticky")}
+          className="flex w-full items-center justify-center gap-2 rounded bg-[#FF6B00] py-3.5 text-xs font-semibold uppercase tracking-wider text-white"
         >
-          <MessageCircle className="h-4 w-4" />
-          Garantir Vaga • Combo 60 Dias (2x R$ 134,50)
+          <span>Garantir vaga (2x R$ 134,50)</span>
+          <span aria-hidden="true">→</span>
         </a>
       </div>
     </div>

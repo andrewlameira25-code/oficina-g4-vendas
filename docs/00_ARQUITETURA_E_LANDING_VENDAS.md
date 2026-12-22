@@ -12,7 +12,7 @@
   - `/` → `index.html` (Landing Principal — Planos Presenciais, Consultoria Online, Calculadora IMC, Mural dos Embaixadores e Agendamento de Diária)
   - `/suplementos` → `suplementos.html` (Catálogo de Suplementos isolado, sem link no menu principal, com OpenGraph exclusivo)
   - `/embaixador` → `embaixador.html` (Landing Page isolada do Projeto Embaixador G4 — 1ª Turma, contador regressivo até 10/12/2026, vagas dinâmicas e formulário direto para WhatsApp)
-  - `/projeto60dias` (alias `/combo60dias`) → `projeto60dias.html` (Landing Page isolada da campanha **Combo Projeto 60 Dias** — início em **10 de Janeiro**, 7 seções completas: Hero, Dor/Identificação, 4 Pilares, Gamificação/Brinde, Equipe com Karla Lameira (Personal Trainer) + Instrutores G4 + Suporte Oficial G4, FAQ e CTA Final com investimento `2x R$ 134,50` no boleto ou cartão 2x e links diretos para WhatsApp `(91) 98764-2600`)
+  - `/projeto60dias` (alias `/combo60dias`) → `projeto60dias.html` (Landing Page isolada da campanha **Combo Projeto 60 Dias** — início em **10 de Janeiro**, layout editorial assimétrico sem elementos genéricos de IA, com fotos oficiais `og-projeto60dias.jpg`, `projeto60-pilares.jpg`, `projeto60-brindes.jpg` e `projeto60-personal.jpg`, Equipe com Karla Lameira (Personal Trainer) + Instrutores G4 + Suporte Oficial G4, FAQ e CTA Final `2x R$ 134,50` no boleto ou cartão 2x para WhatsApp `(91) 98764-2600`)
 - **Configuração Centralizada**: `src/lib/config.ts` (`G4_CONFIG`, `PLANOS_PRESENCIAIS`, `buildWhatsAppLink`).
 - **Tracking de Conversão**: `src/lib/tracking.ts` (`trackConversion` disparando eventos de cliques em WhatsApp, Pré-Cadastro, Consultoria e Agendamento).
 
