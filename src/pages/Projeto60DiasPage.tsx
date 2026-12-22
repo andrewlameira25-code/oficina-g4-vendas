@@ -18,6 +18,7 @@ import {
   Users,
   ShieldCheck,
   CreditCard,
+  Calendar,
 } from "lucide-react";
 import { G4_CONFIG } from "../lib/config";
 import { trackConversion } from "../lib/tracking";
@@ -213,6 +214,10 @@ export function Projeto60DiasPage() {
               <span className="inline-flex items-center gap-1.5">
                 <CreditCard className="h-4 w-4 text-[#FF6B00]" />
                 2x R$ 134,50 no Boleto ou Cartão 2x
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-white">
+                <Calendar className="h-4 w-4 text-[#FF6B00]" />
+                Início: 10 de Janeiro
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Sparkles className="h-4 w-4 text-[#FF6B00]" />
@@ -439,6 +444,9 @@ export function Projeto60DiasPage() {
             <div className="flex flex-wrap items-center justify-center gap-2">
               <span className="rounded-full bg-[#FF6B00] px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white">
                 Combo Completo • 60 Dias
+              </span>
+              <span className="rounded-full bg-white/10 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white">
+                Início: 10 de Janeiro
               </span>
               <span className="rounded-full bg-emerald-500/15 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-emerald-400">
                 Boleto ou Cartão 2x
