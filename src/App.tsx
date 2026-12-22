@@ -648,66 +648,21 @@ export default function App() {
                   </p>
                 </div>
 
-                  <div className="mt-6">
-                    <a
-                      href={consultoriaWaLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => trackConversion("Lead_Consultoria", "Botao_ConsultarVagas")}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF6B00] px-7 py-4 text-sm font-extrabold uppercase tracking-wide text-white shadow-xl shadow-[#FF6B00]/25 transition-all hover:scale-[1.01] hover:bg-[#E55F00] sm:w-auto"
-                    >
-                      <MessageCircle className="h-5 w-5" />
-                      Quero a Consultoria por R$ 80/mês
-                    </a>
-                    <p className="mt-2.5 text-xs text-zinc-400">
-                      Atendimento individualizado via WhatsApp • Vagas controladas para manter a qualidade do chat semanal.
-                    </p>
-                  </div>
-
-                  {/* Combo Emagrecimento em 60 Dias (Musculação + Consultoria) */}
-                  <div className="mt-6 rounded-2xl border-2 border-emerald-500/50 bg-gradient-to-br from-emerald-500/15 via-[#141A17] to-[#121216] p-5 shadow-xl shadow-emerald-500/10">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500 px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-zinc-950">
-                        <Flame className="h-3 w-3" />
-                        Combo Emagrecimento em 60 Dias
-                      </span>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
-                        Boleto ou Cartão 2x
-                      </span>
-                    </div>
-                    <h3 className="mt-3 font-display text-2xl font-bold uppercase text-white">
-                      Musculação + Consultoria 360°
-                    </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-zinc-300">
-                      2 meses completos de <strong className="text-white">mensalidade presencial na Oficina G4 + Consultoria Online 360°</strong> juntos em um único pacote focado em resultado rápido.
-                    </p>
-                    <div className="mt-3 flex items-baseline gap-2">
-                      <span className="font-display text-3xl font-bold text-emerald-400">
-                        2x R$ 134,50
-                      </span>
-                      <span className="text-xs font-medium text-zinc-400">
-                        (mensalidade + consultoria inclusos)
-                      </span>
-                    </div>
-                    <a
-                      href={comboEmagrecimentoWaLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => trackConversion("Lead_Consultoria", "Botao_ComboEmagrecimento60Dias")}
-                      className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3.5 text-xs font-extrabold uppercase tracking-wide text-zinc-950 shadow-lg shadow-emerald-500/20 transition-all hover:scale-[1.01] hover:bg-emerald-400"
-                    >
-                      <MessageCircle className="h-4 w-4" />
-                      Quero o Combo 60 Dias (2x R$ 134,50)
-                    </a>
-                    <a
-                      href="/projeto60dias"
-                      onClick={() => trackConversion("Lead_Consultoria", "Link_PaginaCompleta_Projeto60Dias")}
-                      className="mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-emerald-300 transition-colors hover:border-emerald-400 hover:text-white"
-                    >
-                      Ver detalhes do Projeto 60 Dias
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </a>
-                  </div>
+                <div className="mt-6">
+                  <a
+                    href={consultoriaWaLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackConversion("Lead_Consultoria", "Botao_ConsultarVagas")}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF6B00] px-7 py-4 text-sm font-extrabold uppercase tracking-wide text-white shadow-xl shadow-[#FF6B00]/25 transition-all hover:scale-[1.01] hover:bg-[#E55F00] sm:w-auto"
+                  >
+                    <MessageCircle className="h-5 w-5" />
+                    Quero a Consultoria por R$ 80/mês
+                  </a>
+                  <p className="mt-2.5 text-xs text-zinc-400">
+                    Atendimento individualizado via WhatsApp • Vagas controladas para manter a qualidade do chat semanal.
+                  </p>
+                </div>
               </div>
 
               {/* 5 Entregáveis */}
@@ -731,6 +686,82 @@ export default function App() {
                     </div>
                   );
                 })}
+              </div>
+            </div>
+
+            {/* Banner Horizontal Full-Width — Combo Emagrecimento em 60 Dias */}
+            <div className="mt-10 border-t border-white/10 pt-8">
+              <div className="rounded-2xl border-2 border-emerald-500/45 bg-gradient-to-r from-emerald-500/15 via-[#131A16] to-[#121216] p-6 shadow-xl shadow-emerald-500/10 sm:p-7">
+                <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
+                  <div className="lg:col-span-7">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-zinc-950">
+                        <Flame className="h-3 w-3" />
+                        Combo Emagrecimento em 60 Dias
+                      </span>
+                      <span className="rounded-full border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-400">
+                        Boleto ou Cartão 2x
+                      </span>
+                    </div>
+
+                    <h3 className="mt-3 font-display text-2xl font-bold uppercase text-white sm:text-3xl">
+                      Musculação + Consultoria 360°{" "}
+                      <span className="text-emerald-400">em um só pacote</span>
+                    </h3>
+
+                    <p className="mt-2 text-sm leading-relaxed text-zinc-300">
+                      2 meses completos de <strong className="text-white">mensalidade presencial na Oficina G4 + Consultoria Online 360°</strong> + Desconto Exclusivo em Suplementos + Eventos G4 Moviment.
+                    </p>
+
+                    <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-zinc-200">
+                      <span className="inline-flex items-center gap-1.5">
+                        <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                        Mensalidade + Consultoria inclusos
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                        Treino periodizado em 3 fases
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                        Brinde exclusivo ao bater a meta
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col justify-center rounded-xl border border-emerald-500/25 bg-black/35 p-5 lg:col-span-5">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+                      Investimento do Combo (60 dias)
+                    </span>
+                    <div className="mt-1 flex items-baseline gap-2">
+                      <span className="font-display text-4xl font-bold text-white">
+                        2x R$ 134,50
+                      </span>
+                      <span className="text-xs font-medium text-zinc-400">boleto ou cartão</span>
+                    </div>
+
+                    <div className="mt-4 flex flex-col gap-2.5">
+                      <a
+                        href={comboEmagrecimentoWaLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => trackConversion("Lead_Consultoria", "Botao_ComboEmagrecimento60Dias")}
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3.5 text-xs font-extrabold uppercase tracking-wide text-zinc-950 shadow-lg shadow-emerald-500/20 transition-all hover:scale-[1.01] hover:bg-emerald-400"
+                      >
+                        <MessageCircle className="h-4 w-4" />
+                        Quero o Combo 60 Dias
+                      </a>
+                      <a
+                        href="/projeto60dias"
+                        onClick={() => trackConversion("Lead_Consultoria", "Link_PaginaCompleta_Projeto60Dias")}
+                        className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-emerald-300 transition-colors hover:border-emerald-400 hover:text-white"
+                      >
+                        Ver página completa do Projeto 60 Dias
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </a>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

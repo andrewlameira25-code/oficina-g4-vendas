@@ -61,9 +61,9 @@ const PILARES = [
     numero: "3",
     emoji: "💊",
     icon: Pill,
-    titulo: "GUIA DE SUPLEMENTAÇÃO SEGURA",
+    titulo: "SUPLEMENTAÇÃO COM DESCONTO EXCLUSIVO",
     descricao:
-      "O que tomar, quanto tomar e quando tomar. Orientação baseada em ciência para potencializar seu treino, sem jogar dinheiro fora com modismos.",
+      "Potencialize seus resultados com a suplementação certa. Participantes do COMBO 60 DIAS têm desconto especial na loja da G4. Sem códigos, sem complicação: basta chegar na recepção da academia e dizer o seu nome para garantir o desconto na hora.",
   },
   {
     numero: "4",
@@ -86,8 +86,8 @@ const EQUIPE = [
   {
     iniciais: "KL",
     nome: "Karla Lameira",
-    cargo: "Nutricionista",
-    descricao: "Direcionamento alimentar individual e lives de dúvidas.",
+    cargo: "Personal Trainer",
+    descricao: "Personal Atleta • Periodização de treinos, acompanhamento técnico e suporte direto na sua evolução.",
     destaque: "bg-[#FF6B00] text-white",
   },
   {
@@ -449,7 +449,7 @@ export function Projeto60DiasPage() {
               <span className="font-display text-5xl font-bold text-[#FF6B00]">2x R$ 134,50</span>
             </div>
             <p className="mt-2 text-xs font-medium text-zinc-300 sm:text-sm">
-              Mensalidade presencial na Oficina G4 + Consultoria Online 360° + Guia de Suplementação + G4 Moviment inclusos.
+              Mensalidade presencial na Oficina G4 + Consultoria Online 360° + Desconto Exclusivo em Suplementos + G4 Moviment inclusos.
             </p>
             <div className="mt-4 inline-flex items-center gap-1.5 text-xs text-zinc-400">
               <ShieldCheck className="h-4 w-4 text-emerald-400" />
