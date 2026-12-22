@@ -19,8 +19,8 @@
 ---
 
 ## 2. Estrutura e Regras de Conversão da Landing Principal (`src/App.tsx`)
-1. **Hero (Topo)**:
-   - Proposta de valor ("A G4 mudou. Atendimento de verdade e resultado real no seu treino"), CTAs para **Planos** e **Consultoria Online 360°**, selos de confiança e **faixa de Horários de Funcionamento visível já no topo** (`Seg–Sex: 06:30–12h e 15h–22h • Sáb: 08h–12h`).
+1. **Identidade Visual Unificada (`/` e `/projeto60dias`)**:
+   - Cabeçalho enxuto (`G4` + `Oficina G4`, 4 links diretos, 1 CTA WhatsApp + drawer mobile), Hero full-bleed no desktop e banner limpo no mobile, carrossel horizontal *swipe* (`snap-x`) no mobile convertendo para Bento Grid / 3 colunas no desktop, e fotos reais da Oficina G4 (`hero-g4.jpg`, `espaco.jpg`, `suporte.jpg`, `cardio.jpg`, `manutencao.jpg`, `evolucao.jpg`).
 2. **Diferenciais & Planos Presenciais**:
    - Dupla conversão por plano: **Criar Conta no Portal** (`https://g4-adm.vercel.app/cadastro?plano=...`) ou **Falar no WhatsApp**.
    - Planos exibidos (tabela atualizada 2027): Trimestral (`3x R$ 68`), Família (`R$ 65`), Mensal (`R$ 75`), Quinzenal (`R$ 45`), Semanal (`R$ 35`) e Diária (`R$ 15`).
