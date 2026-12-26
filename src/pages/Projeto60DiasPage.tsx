@@ -370,8 +370,9 @@ export function Projeto60DiasPage() {
                 Quem cumpre o combinado fecha o ciclo com brinde oficial.
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-zinc-300 sm:text-base">
-                Mantendo sua frequência nos treinos, participando dos encontros do{" "}
-                <strong className="text-white">G4 Moviment</strong> e realizando as avaliações do ciclo, você desbloqueia um benefício real ao final dos 60 dias:
+                Regra oficial para bater a meta: <strong className="text-white">40 treinos</strong> +{" "}
+                <strong className="text-white">2 eventos G4 Movement</strong> (Circuito Orlando Lobato 3km — próximo dia{" "}
+                <strong className="text-[#FF6B00]">12/01 às 06:30</strong>) + avaliações inicial e final. Cumprindo o ciclo, você desbloqueia um benefício oficial:
               </p>
 
               <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">

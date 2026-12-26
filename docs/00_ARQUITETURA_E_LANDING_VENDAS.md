@@ -20,7 +20,7 @@
 
 ## 2. Estrutura e Regras de Conversão da Landing Principal (`src/App.tsx`)
 1. **Identidade Visual Unificada (`/` e `/projeto60dias`)**:
-   - Cabeçalho enxuto (`G4` + `Oficina G4`, 4 links diretos, 1 CTA WhatsApp + drawer mobile), Hero full-bleed no desktop e banner limpo no mobile, carrossel horizontal *swipe* (`snap-x`) no mobile convertendo para Bento Grid / 3 colunas no desktop, e fotos reais da Oficina G4 (`hero-g4.jpg`, `espaco.jpg`, `suporte.jpg`, `cardio.jpg`, `manutencao.jpg`, `evolucao.jpg`).
+   - Cabeçalho enxuto (`G4` + `Oficina G4`, 4 links diretos, 1 CTA WhatsApp + drawer mobile), Hero full-bleed no desktop e banner limpo no mobile, carrossel horizontal *swipe* (`snap-x`) no mobile convertendo para Bento Grid / 3 colunas no desktop, seção dedicada à **Comunidade G4 Movement** (`g4-movement-run.jpg` — Circuito Orlando Lobato 3km, 1 a 2x/mês, próximo evento **12/01 às 06:30**) e fotos reais da Oficina G4 (`hero-g4.jpg`, `espaco.jpg`, `suporte.jpg`, `cardio.jpg`, `manutencao.jpg`, `evolucao.jpg`).
 2. **Diferenciais & Planos Presenciais**:
    - Dupla conversão por plano: **Criar Conta no Portal** (`https://g4-adm.vercel.app/cadastro?plano=...`) ou **Falar no WhatsApp**.
    - Planos exibidos (tabela atualizada 2027): Trimestral (`3x R$ 68`), Família (`R$ 65`), Mensal (`R$ 75`), Quinzenal (`R$ 45`), Semanal (`R$ 35`) e Diária (`R$ 15`).

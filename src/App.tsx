@@ -519,7 +519,63 @@ export default function App() {
         </div>
       </section>
 
-      {/* 5. COMUNIDADE & CULTURA (Com foto real evolucao.jpg) */}
+      {/* 5. COMUNIDADE G4 MOVEMENT (EVENTOS AO AR LIVRE) */}
+      <section id="eventos" className="border-t border-white/10 bg-[#09090B] py-14 md:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <div className="overflow-hidden rounded-3xl border border-white/15 bg-[#141418] shadow-2xl">
+              <img
+                src="/images/g4-movement-run.jpg"
+                alt="Comunidade G4 Movement — Corrida e Caminhada 3km no Orlando Lobato"
+                loading="lazy"
+                className="h-auto w-full object-cover"
+              />
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FF6B00]">
+              Comunidade G4 Movement • Eventos ao Ar Livre
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-bold uppercase leading-tight text-white sm:text-5xl">
+              Corrida e caminhada 3km no Orlando Lobato.
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-zinc-300 sm:text-base">
+              A Oficina G4 vai além das paredes da academia. Realizamos encontros de corrida e caminhada ao ar livre de{" "}
+              <strong className="text-white">1 a 2 vezes por mês</strong> para fortalecer sua constância, energia e comunidade.
+            </p>
+
+            <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div className="rounded-2xl border border-white/10 bg-[#141418] p-4">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#FF6B00]">Próximo encontro</p>
+                <p className="mt-1 font-display text-xl font-bold text-white">12/01 às 06:30</p>
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-[#141418] p-4">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#FF6B00]">Circuito</p>
+                <p className="mt-1 font-display text-xl font-bold text-white">Orlando Lobato • 3km</p>
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-[#141418] p-4">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#FF6B00]">Frequência</p>
+                <p className="mt-1 font-display text-xl font-bold text-white">1 a 2x por mês</p>
+              </div>
+            </div>
+
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+              <a
+                href={buildWhatsAppLink("Olá! Quero confirmar minha participação no próximo G4 Movement (12/01 às 06:30 no Orlando Lobato).")}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackConversion("Lead_Presencial", "G4Movement_ConfirmarPresenca")}
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FF6B00] px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#e55f00]"
+              >
+                Confirmar Presença no WhatsApp →
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. COMUNIDADE & CULTURA (Com foto real evolucao.jpg) */}
       <section className="border-t border-white/10 bg-[#09090B] py-14 md:py-20">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
           <div className="lg:col-span-6">
