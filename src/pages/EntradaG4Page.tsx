@@ -1,4 +1,4 @@
-import { ArrowLeft, CheckCircle2, ClipboardCheck, Dumbbell, Menu, MessageCircle, ShieldCheck, Users, X } from "lucide-react";
+import { ArrowLeft, CheckCircle2, ChevronDown, ClipboardCheck, Dumbbell, Menu, MessageCircle, ShieldCheck, Users, X } from "lucide-react";
 import { useState } from "react";
 import { G4_CONFIG, buildWhatsAppLink } from "../lib/config";
 import { trackConversion } from "../lib/tracking";
@@ -67,8 +67,32 @@ const REGRAS_OFERTA = [
   "Consulte disponibilidade de horários e condições de matrícula diretamente no WhatsApp oficial.",
 ];
 
+const FAQ_ENTRADA = [
+  {
+    pergunta: "Preciso fechar em dupla para pagar R$ 65?",
+    resposta:
+      "Não! A Entrada G4 2027 garante o valor de R$ 65 no 1º mês individualmente para novos alunos, sem depender de outra pessoa para fechar.",
+  },
+  {
+    pergunta: "Como funciona a continuidade em fevereiro?",
+    resposta:
+      "Após o 1º mês promocional, a continuidade padrão segue no plano Trimestral (3x de R$ 68,00/mês), ou você pode escolher outro plano vigente na recepção (como o Mensal de R$ 75 ou o Família de R$ 65/mês).",
+  },
+  {
+    pergunta: "Posso fazer uma aula experimental antes de fechar?",
+    resposta:
+      "Sim! Você pode solicitar uma aula experimental gratuita direto pelo nosso WhatsApp oficial para conhecer a estrutura e nossa equipe no salão antes de confirmar sua vaga.",
+  },
+  {
+    pergunta: "Nunca treinei ou estou parado há muito tempo. Consigo acompanhar?",
+    resposta:
+      "Com certeza. A oferta já inclui avaliação inicial e montagem de treino personalizada para o seu nível, além dos professores no salão corrigindo sua execução diariamente.",
+  },
+];
+
 export function EntradaG4Page() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
     <div className="min-h-screen bg-[#09090B] text-zinc-100 pb-24 md:pb-0">
@@ -331,28 +355,60 @@ export function EntradaG4Page() {
         </div>
       </section>
 
-      {/* 4. OFERTA FINAL & REGRAS TRANSPARENTES */}
+      {/* 4. FAQ + OFERTA FINAL & REGRAS TRANSPARENTES */}
       <section id="oferta" className="border-t border-white/10 bg-[#111115] py-14 md:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
+        <div className="mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FF6B00]">
-              Transparência total
+              Dúvidas frequentes
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold uppercase text-white sm:text-5xl">
-              Regras claras, sem letra miúda.
+            <h2 className="mt-2 font-display text-3xl font-bold uppercase text-white sm:text-4xl">
+              Antes de garantir sua vaga
             </h2>
-            <p className="mt-3 max-w-2xl text-sm text-zinc-400">
-              A campanha Entrada G4 2027 foi criada para novos alunos conhecerem a Oficina G4 pagando menos no 1º mês, com a mesma atenção de quem já treina com a gente.
-            </p>
 
-            <ul className="mt-6 space-y-3 text-sm text-zinc-300">
-              {REGRAS_OFERTA.map((regra) => (
-                <li key={regra} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#FF6B00]" />
-                  <span>{regra}</span>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-6 space-y-3">
+              {FAQ_ENTRADA.map((item, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div
+                    key={item.pergunta}
+                    className="overflow-hidden rounded-2xl border border-white/10 bg-[#18181D]"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-white sm:text-base"
+                    >
+                      <span>{item.pergunta}</span>
+                      <ChevronDown
+                        className={`h-5 w-5 shrink-0 text-[#FF6B00] transition-transform ${
+                          isOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                    {isOpen && (
+                      <div className="border-t border-white/5 px-5 py-4 text-sm leading-relaxed text-zinc-300">
+                        {item.resposta}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="mt-8 rounded-2xl border border-white/10 bg-[#141418] p-5">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FF6B00]">
+                Regras claras, sem letra miúda
+              </p>
+              <ul className="mt-3 space-y-2.5 text-xs sm:text-sm text-zinc-300">
+                {REGRAS_OFERTA.map((regra) => (
+                  <li key={regra} className="flex items-start gap-2.5">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#FF6B00]" />
+                    <span>{regra}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           <div className="lg:col-span-5">
