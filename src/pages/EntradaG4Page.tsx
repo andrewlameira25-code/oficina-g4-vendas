@@ -1,4 +1,4 @@
-import { ArrowLeft, CheckCircle2, ChevronDown, ClipboardCheck, Dumbbell, Menu, MessageCircle, ShieldCheck, Users, X } from "lucide-react";
+import { ArrowLeft, CheckCircle2, ChevronDown, Dumbbell, Menu, MessageCircle, ShieldCheck, Users, X } from "lucide-react";
 import { useState } from "react";
 import { G4_CONFIG, buildWhatsAppLink } from "../lib/config";
 import { trackConversion } from "../lib/tracking";
@@ -16,9 +16,9 @@ const DIFERENCIAIS = [
   },
   {
     numero: "02",
-    titulo: "Avaliação + treino montado",
+    titulo: "Treino montado para você",
     descricao:
-      "Nada de chegar perdido no salão: você já começa com avaliação inicial e ficha estruturada para o seu objetivo.",
+      "Nada de chegar perdido no salão: você já começa com ficha estruturada para o seu objetivo.",
   },
   {
     numero: "03",
@@ -31,21 +31,21 @@ const DIFERENCIAIS = [
 const INCLUSOS = [
   {
     numero: "01",
-    icon: ClipboardCheck,
-    titulo: "Avaliação Inicial Inclusa",
-    descricao:
-      "Mapeamento do seu momento atual, objetivos e limitações antes de iniciar os treinos.",
-  },
-  {
-    numero: "02",
     icon: Dumbbell,
     titulo: "Treino Montado no Celular",
     descricao:
       "Periodização prática e organizada de acordo com sua rotina e nível de experiência.",
   },
   {
-    numero: "03",
+    numero: "02",
     icon: Users,
+    titulo: "Acompanhamento Real no Salão",
+    descricao:
+      "Professores presentes corrigindo execução, ajustando cargas e orientando seus treinos.",
+  },
+  {
+    numero: "03",
+    icon: CheckCircle2,
     titulo: "1º Mês Individual por R$ 65",
     descricao:
       "De R$ 75 por R$ 65 na Entrada G4 2027, exclusivo para novos alunos (somente 10 vagas).",
@@ -62,7 +62,7 @@ const INCLUSOS = [
 const REGRAS_OFERTA = [
   "Oferta exclusiva para novos alunos na campanha Entrada G4 2027 (somente 10 vagas).",
   "1º mês presencial por R$ 65,00 (de R$ 75,00), sem necessidade de fechar em dupla.",
-  "Inclui avaliação inicial e montagem de treino personalizada.",
+  "Inclui montagem de treino personalizada.",
   "Continuidade a partir de fevereiro no plano Trimestral (3x de R$ 68,00/mês) como padrão, ou outro plano vigente na recepção.",
   "Consulte disponibilidade de horários e condições de matrícula diretamente no WhatsApp oficial.",
 ];
@@ -86,7 +86,7 @@ const FAQ_ENTRADA = [
   {
     pergunta: "Nunca treinei ou estou parado há muito tempo. Consigo acompanhar?",
     resposta:
-      "Com certeza. A oferta já inclui avaliação inicial e montagem de treino personalizada para o seu nível, além dos professores no salão corrigindo sua execução diariamente.",
+      "Com certeza. A oferta já inclui montagem de treino personalizada para o seu nível, além dos professores no salão corrigindo sua execução diariamente.",
   },
 ];
 
@@ -203,7 +203,7 @@ export function EntradaG4Page() {
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-300 sm:text-lg">
               Comece 2027 treinando com acompanhamento real: de{" "}
               <span className="line-through text-zinc-500">R$ 75</span> por{" "}
-              <strong className="text-white">R$ 65 no 1º mês</strong>, já com avaliação inicial e treino montado inclusos.
+              <strong className="text-white">R$ 65 no 1º mês</strong>, já com treino montado incluso e sem precisar de dupla.
             </p>
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
@@ -259,7 +259,7 @@ export function EntradaG4Page() {
                   Acompanhamento Real no Salão
                 </p>
                 <p className="mt-1 text-sm text-zinc-200">
-                  Avaliação inicial + treino montado inclusos já no seu primeiro mês.
+                  Treino montado + acompanhamento no salão inclusos já no seu primeiro mês.
                 </p>
               </div>
             </div>
@@ -422,7 +422,7 @@ export function EntradaG4Page() {
                 1º Mês para Novos Alunos
               </h3>
               <p className="mt-2 text-sm text-zinc-400">
-                Sem dupla + avaliação inicial + treino montado + acompanhamento no salão.
+                Sem dupla + treino montado + acompanhamento no salão.
               </p>
 
               <div className="mt-6 border-t border-white/10 pt-5">
