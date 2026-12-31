@@ -198,7 +198,7 @@ export default function App() {
                 }}
                 className="py-1 font-bold text-[#FF6B00]"
               >
-                Projeto 60 Dias (Início 10/01)
+                Projeto 60 Dias (Turma 11/01)
               </a>
               <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="py-1">
                 Dúvidas
@@ -258,7 +258,7 @@ export default function App() {
                 onClick={() => trackConversion("Lead_Consultoria", "Hero_Projeto60Dias")}
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 px-7 py-3.5 text-sm font-semibold uppercase tracking-wider text-white backdrop-blur-md transition-colors hover:border-[#FF6B00]"
               >
-                Projeto 60 Dias (10/01)
+                Projeto 60 Dias (Turma 11/01)
               </a>
             </div>
 
@@ -490,7 +490,7 @@ export default function App() {
             <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FF6B00]">
-                  Início 10 de Janeiro
+                  Inscrições até 10/01 • Turma 11/01 • 10 vagas
                 </p>
                 <h3 className="mt-1.5 font-display text-2xl sm:text-4xl font-bold uppercase text-white">
                   Combo Projeto 60 Dias

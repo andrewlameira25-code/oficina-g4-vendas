@@ -8,6 +8,10 @@
     { "source": "/projeto60dias/", "destination": "/projeto60dias.html" },
     { "source": "/combo60dias", "destination": "/projeto60dias.html" },
     { "source": "/combo60dias/", "destination": "/projeto60dias.html" },
+    { "source": "/entrada", "destination": "/entrada.html" },
+    { "source": "/entrada/", "destination": "/entrada.html" },
+    { "source": "/entradag4", "destination": "/entrada.html" },
+    { "source": "/entradag4/", "destination": "/entrada.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

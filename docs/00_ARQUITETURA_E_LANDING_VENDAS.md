@@ -2,7 +2,7 @@
 
 > **Guia Mestre do Site Público (`oficina-g4-vendas`)**
 > **URL Produção**: `https://oficina-g4-vendas.vercel.app`
-> **Última atualização**: 22/12/2026
+> **Última atualização**: 31/12/2026
 
 ---
 
@@ -12,7 +12,8 @@
   - `/` → `index.html` (Landing Principal — Planos Presenciais, Consultoria Online, Calculadora IMC, Mural dos Embaixadores e Agendamento de Diária)
   - `/suplementos` → `suplementos.html` (Catálogo de Suplementos isolado, sem link no menu principal, com OpenGraph exclusivo)
   - `/embaixador` → `embaixador.html` (Landing Page isolada do Projeto Embaixador G4 — 1ª Turma, contador regressivo até 10/12/2026, vagas dinâmicas e formulário direto para WhatsApp)
-  - `/projeto60dias` (alias `/combo60dias`) → `projeto60dias.html` (Landing Page isolada da campanha **Combo Projeto 60 Dias** — início em **10 de Janeiro**, layout editorial assimétrico sem elementos genéricos de IA, com fotos oficiais `og-projeto60dias.jpg`, `projeto60-pilares.jpg`, `projeto60-brindes.jpg` e `projeto60-personal.jpg`, Equipe com Karla Lameira (Personal Trainer) + Instrutores G4 + Suporte Oficial G4, FAQ e CTA Final `2x R$ 134,50` no boleto ou cartão 2x para WhatsApp `(91) 98764-2600`)
+  - `/projeto60dias` (alias `/combo60dias`) → `projeto60dias.html` (Landing Page isolada da campanha **Combo Projeto 60 Dias** — inscrições até **10/01**, turma começa em **11/01**, **10 vagas**, layout editorial assimétrico sem elementos genéricos de IA, com fotos oficiais `og-projeto60dias.jpg`, `projeto60-pilares.jpg`, `projeto60-brindes.jpg` e `projeto60-personal.jpg`, Equipe com Karla Lameira (Personal Trainer) + Instrutores G4 + Suporte Oficial G4, FAQ e CTA Final `2x R$ 134,50` no boleto ou cartão 2x para WhatsApp `(91) 98764-2600`)
+  - `/entrada` (alias `/entradag4`) → `entrada.html` (Landing Page isolada da oferta **Entrada G4 2027** para novos alunos — **1º mês R$ 65** de R$ 75, sem dupla, avaliação inicial + treino montado inclusos, **10 vagas**, continuidade em fevereiro no Trimestral `3x R$ 68`, CTA WhatsApp com palavra-chave `ENTRADA`, sem link no menu principal antes do lançamento)
 - **Configuração Centralizada**: `src/lib/config.ts` (`G4_CONFIG`, `PLANOS_PRESENCIAIS`, `buildWhatsAppLink`).
 - **Tracking de Conversão**: `src/lib/tracking.ts` (`trackConversion` disparando eventos de cliques em WhatsApp, Pré-Cadastro, Consultoria e Agendamento).
 

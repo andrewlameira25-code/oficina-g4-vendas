@@ -216,7 +216,7 @@ export function Projeto60DiasPage() {
         <div className="relative mx-auto grid w-full max-w-7xl gap-10 px-4 pb-12 pt-4 sm:px-6 md:grid-cols-12 md:items-center md:py-20">
           <div className="md:col-span-7">
             <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#FF6B00]">
-              Combo Projeto 60 Dias • Início 11 de Janeiro
+              Combo Projeto 60 Dias • Inscrições até 10/01 • Turma 11/01
             </p>
 
             <h1 className="mt-2.5 font-display text-4xl font-bold uppercase leading-[1.0] tracking-tight text-white sm:text-6xl lg:text-7xl">
@@ -498,7 +498,7 @@ export function Projeto60DiasPage() {
           <div className="lg:col-span-5">
             <div className="rounded-3xl border-2 border-[#FF6B00] bg-[#09090B] p-7 shadow-2xl shadow-[#FF6B00]/10">
               <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-zinc-400">
-                <span>Turma de Janeiro</span>
+                <span>Turma de Janeiro • 10 vagas</span>
                 <span className="text-[#FF6B00]">Início: 11/01</span>
               </div>
 
@@ -542,7 +542,7 @@ export function Projeto60DiasPage() {
         <p className="font-display text-sm font-semibold uppercase tracking-wider text-zinc-300">
           Oficina <span className="text-[#FF6B00]">G4</span> Academia
         </p>
-        <p className="mt-1">{G4_CONFIG.endereco} • Início do ciclo: 11 de Janeiro</p>
+        <p className="mt-1">{G4_CONFIG.endereco} • Inscrições até 10/01 • Início da turma: 11/01 • 10 vagas</p>
       </footer>
 
       {/* Barra Fixa Mobile */}
