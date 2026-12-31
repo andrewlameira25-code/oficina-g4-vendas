@@ -112,7 +112,7 @@ const FAQ_ITEMS = [
   {
     pergunta: "3. Como funciona o pagamento e quando começa?",
     resposta:
-      "A turma começa no dia 10 de Janeiro. O combo custa 2x R$ 134,50 (boleto ou cartão em 2x) com matrícula rápida direto pelo WhatsApp oficial.",
+      "A turma começa no dia 11 de Janeiro. O combo custa 2x R$ 134,50 (boleto ou cartão em 2x) com matrícula rápida direto pelo WhatsApp oficial.",
   },
 ];
 
@@ -216,7 +216,7 @@ export function Projeto60DiasPage() {
         <div className="relative mx-auto grid w-full max-w-7xl gap-10 px-4 pb-12 pt-4 sm:px-6 md:grid-cols-12 md:items-center md:py-20">
           <div className="md:col-span-7">
             <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#FF6B00]">
-              Combo Projeto 60 Dias • Início 10 de Janeiro
+              Combo Projeto 60 Dias • Início 11 de Janeiro
             </p>
 
             <h1 className="mt-2.5 font-display text-4xl font-bold uppercase leading-[1.0] tracking-tight text-white sm:text-6xl lg:text-7xl">
@@ -254,7 +254,7 @@ export function Projeto60DiasPage() {
                 </p>
               </div>
               <div className="border-l border-white/10 pl-3 md:border-0 md:pl-0">
-                <p className="font-display text-lg sm:text-2xl font-bold text-white">10/01</p>
+                <p className="font-display text-lg sm:text-2xl font-bold text-white">11/01</p>
                 <p className="text-[10px] sm:text-[11px] uppercase tracking-wider text-zinc-400">
                   Início
                 </p>
@@ -499,7 +499,7 @@ export function Projeto60DiasPage() {
             <div className="rounded-3xl border-2 border-[#FF6B00] bg-[#09090B] p-7 shadow-2xl shadow-[#FF6B00]/10">
               <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-zinc-400">
                 <span>Turma de Janeiro</span>
-                <span className="text-[#FF6B00]">Início: 10/01</span>
+                <span className="text-[#FF6B00]">Início: 11/01</span>
               </div>
 
               <h3 className="mt-3 font-display text-3xl font-bold uppercase text-white">
@@ -542,7 +542,7 @@ export function Projeto60DiasPage() {
         <p className="font-display text-sm font-semibold uppercase tracking-wider text-zinc-300">
           Oficina <span className="text-[#FF6B00]">G4</span> Academia
         </p>
-        <p className="mt-1">{G4_CONFIG.endereco} • Início do ciclo: 10 de Janeiro</p>
+        <p className="mt-1">{G4_CONFIG.endereco} • Início do ciclo: 11 de Janeiro</p>
       </footer>
 
       {/* Barra Fixa Mobile */}
